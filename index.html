@@ -3,15 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shopify Operations & Support – 中文 / EN</title>
+  <title>Shopify Ops & Support – 中文 / EN</title>
+  <!-- Google Fonts for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
-    header { background:#222; color:#fff; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; }
-    nav a { color:#fff; margin:0 10px; text-decoration:none; }
-    .lang-switch { font-size:0.9em; }
-    .container { max-width:960px; margin:0 auto; padding:20px; }
-    h1,h2,h3 { margin-top:1.5em; }
-    footer { background:#f2f2f2; padding:20px; text-align:center; font-size:0.8em; }
+    body { margin: 0; font-family: 'Inter', sans-serif; line-height: 1.6; color: #333; }
+    header { position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.7); color:#fff; padding: 12px 20px; display:flex; justify-content:space-between; align-items:center; z-index:1000; }
+    nav a { color:#fff; margin:0 12px; text-decoration:none; font-size:14px; }
+    .lang-switch span { cursor:pointer; color:#fff; }
+    .hero { height: 80vh; background: url('https://images.unsplash.com/photo-1542223616-3d65b580b6a5?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; color:#fff; padding:0 20px; }
+    .hero h1 { font-size:2.5rem; margin-bottom:0.5em; }
+    .hero p { font-size:1.1rem; max-width:600px; margin-bottom:1.2em; }
+    .btn { padding:10px 20px; margin:4px; border-radius:4px; border:none; cursor:pointer; font-weight:600; }
+    .btn-primary { background:#007acc; color:#fff; }
+    .btn-secondary { background:#fff; color:#007acc; }
+    .section { padding:60px 20px; max-width:1100px; margin:0 auto; }
+    .section h2 { text-align:center; margin-bottom:40px; font-size:2rem; }
+    .cards { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+    .card { flex:1 1 250px; background:#f9f9f9; padding:20px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); transition:transform 0.3s ease, box-shadow 0.3s ease; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 4px 12px rgba(0,0,0,0.15); }
+    .card h3 { margin-top:0; margin-bottom:10px; font-size:1.4rem; }
+    .pricing { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+    .pricing-card { flex:1 1 280px; background:#fff; border:1px solid #eee; border-radius:8px; padding:30px; text-align:center; transition:transform 0.3s ease, box-shadow 0.3s ease; }
+    .pricing-card:hover { transform:translateY(-5px); box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+    .pricing-card h3 { margin-top:0; font-size:1.5rem; }
+    .pricing-card ul { list-style:none; padding:0; margin:20px 0; }
+    .pricing-card ul li { margin:6px 0; }
+    .footer { background:#333; color:#fff; padding:40px 20px; text-align:center; }
+    /* simple fade-in animation */
+    .fade { opacity:0; transform: translateY(20px); animation: fadeInUp 0.8s forwards; }
+    @keyframes fadeInUp {
+      to { opacity:1; transform: translateY(0); }
+    }
   </style>
   <script>
     function switchLang(lang) {
@@ -19,145 +44,134 @@
         el.style.display = el.getAttribute('data-lang') === lang ? 'block' : 'none';
       });
     }
+    // add fade-in animation on scroll
+    window.addEventListener('scroll', function() {
+      document.querySelectorAll('.fade').forEach(function(el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 50) el.classList.add('animated');
+      });
+    });
   </script>
 </head>
 <body onload="switchLang('cn')">
   <header>
-    <div>
-      <strong data-lang="en" style="display:none;">Shopify Ops & Support</strong>
-      <strong data-lang="cn">Shopify 运营支持</strong>
-    </div>
+    <div><strong data-lang="cn">Shopify 运营支持</strong><strong data-lang="en" style="display:none;">Shopify Ops & Support</strong></div>
     <nav>
-      <a href="#home" data-lang="en" style="display:none;">Home</a>
-      <a href="#home" data-lang="cn">首页</a>
-      <a href="#services" data-lang="en" style="display:none;">Services</a>
-      <a href="#services" data-lang="cn">服务</a>
-      <a href="#pricing" data-lang="en" style="display:none;">Pricing</a>
-      <a href="#pricing" data-lang="cn">价格</a>
-      <a href="#about" data-lang="en" style="display:none;">About</a>
-      <a href="#about" data-lang="cn">关于我们</a>
-      <a href="#contact" data-lang="en" style="display:none;">Contact</a>
-      <a href="#contact" data-lang="cn">联系我们</a>
+      <a href="#home" data-lang="cn">首页</a><a href="#home" data-lang="en" style="display:none;">Home</a>
+      <a href="#services" data-lang="cn">服务</a><a href="#services" data-lang="en" style="display:none;">Services</a>
+      <a href="#pricing" data-lang="cn">价格</a><a href="#pricing" data-lang="en" style="display:none;">Pricing</a>
+      <a href="#about" data-lang="cn">关于我们</a><a href="#about" data-lang="en" style="display:none;">About</a>
+      <a href="#contact" data-lang="cn">联系我们</a><a href="#contact" data-lang="en" style="display:none;">Contact</a>
     </nav>
     <div class="lang-switch">
-      <span onclick="switchLang('cn')" style="cursor:pointer;">中文</span> | 
-      <span onclick="switchLang('en')" style="cursor:pointer;">EN</span>
+      <span onclick="switchLang('cn')">中文</span> | <span onclick="switchLang('en')">EN</span>
     </div>
   </header>
 
-  <div class="container">
-    <!-- Home -->
-    <section id="home">
-      <div data-lang="en" style="display:none;">
-        <h1>Shopify Operations & Support for Chinese Sellers Going Global</h1>
-        <p>We help Chinese Shopify sellers build clean stores, manage daily operations, and scale overseas — without hiring locally.</p>
-      </div>
-      <div data-lang="cn">
-        <h1>为中国卖家提供的 Shopify 运营与支持服务（出海专用）</h1>
-        <p>我们帮助中国 Shopify 卖家打造干净、可转化的店铺，处理日常运营，并高效出海增长，无需本地招聘团队。</p>
-      </div>
-    </section>
+  <!-- HERO -->
+  <section id="home" class="hero fade">
+    <div data-lang="cn">
+      <h1>为中国卖家提供的 Shopify 运营与支持服务</h1>
+      <p>打造干净、可转化的店铺，管理日常运营，高效出海增长，无需本地招聘团队。</p>
+      <button class="btn btn-primary">开始合作</button>
+      <button class="btn btn-secondary">获取报价</button>
+    </div>
+    <div data-lang="en" style="display:none;">
+      <h1>Shopify Operations & Support for Chinese Sellers Going Global</h1>
+      <p>We build clean stores, manage daily operations and help you scale overseas—without hiring locally.</p>
+      <button class="btn btn-primary">Get Started</button>
+      <button class="btn btn-secondary">Request Quote</button>
+    </div>
+  </section>
 
-    <!-- Services -->
-    <section id="services">
-      <div data-lang="en" style="display:none;">
-        <h2>What We Do</h2>
-        <h3>Shopify Clean Store Creation</h3>
-        <p>Theme setup, navigation, payments, SEO basics and launch checklist.</p>
-        <h3>Customer Support & Order Follow-ups</h3>
-        <p>Email/WhatsApp/IG support, order confirmations, abandoned checkout follow‑ups.</p>
-        <h3>Creative & Ads Management Support</h3>
-        <p>Ad hooks & scripts, captions, product‑page copy improvements.</p>
-        <h3>Reporting & Process Setup</h3>
-        <p>Dashboards, daily/weekly reports, order tracking systems, SOPs, automation.</p>
+  <!-- SERVICES -->
+  <section id="services" class="section fade">
+    <h2 data-lang="cn">我们能做什么</h2>
+    <h2 data-lang="en" style="display:none;">What We Do</h2>
+    <div class="cards">
+      <div class="card">
+        <h3 data-lang="cn">干净店铺搭建</h3>
+        <h3 data-lang="en" style="display:none;">Clean Store Creation</h3>
+        <p data-lang="cn">主题安装、导航、支付、SEO 基础与上线检查。</p>
+        <p data-lang="en" style="display:none;">Theme setup, navigation, payments, SEO basics and launch checklist.</p>
       </div>
-      <div data-lang="cn">
-        <h2>我们能做什么</h2>
-        <h3>Shopify 干净店铺搭建</h3>
-        <p>主题安装、导航、支付、SEO 基础与上线检查。</p>
-        <h3>客服与订单跟进</h3>
-        <p>多渠道客服、订单确认、未付款订单跟进等。</p>
-        <h3>广告创意与投放支持</h3>
-        <p>广告钩子与脚本、文案、产品页文案优化。</p>
-        <h3>数据汇报与流程系统搭建</h3>
-        <p>数据看板、日报周报、订单追踪系统、SOP、自动化。</p>
+      <div class="card">
+        <h3 data-lang="cn">客服与订单跟进</h3>
+        <h3 data-lang="en" style="display:none;">Customer Support</h3>
+        <p data-lang="cn">多渠道客服、订单确认、未付款订单跟进等。</p>
+        <p data-lang="en" style="display:none;">Email/WhatsApp/IG support, order confirmations and checkout recovery.</p>
       </div>
-    </section>
+      <div class="card">
+        <h3 data-lang="cn">广告创意与投放支持</h3>
+        <h3 data-lang="en" style="display:none;">Creative & Ads Support</h3>
+        <p data-lang="cn">广告钩子与脚本、文案、产品页优化。</p>
+        <p data-lang="en" style="display:none;">Ad hooks & scripts, captions and product‑page copy improvements.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="cn">数据汇报与流程系统</h3>
+        <h3 data-lang="en" style="display:none;">Reporting & Systems</h3>
+        <p data-lang="cn">数据看板、日报周报、订单追踪、SOP、自动化。</p>
+        <p data-lang="en" style="display:none;">Dashboards, daily/weekly reports, order tracking, SOPs and automation.</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- Pricing -->
-    <section id="pricing">
-      <div data-lang="en" style="display:none;">
-        <h2>Pricing</h2>
-        <h3>One‑Time Services</h3>
+  <!-- PRICING -->
+  <section id="pricing" class="section fade">
+    <h2 data-lang="cn">价格</h2>
+    <h2 data-lang="en" style="display:none;">Pricing</h2>
+    <div class="pricing">
+      <div class="pricing-card">
+        <h3 data-lang="cn">入门版<br>¥2,800/月</h3>
+        <h3 data-lang="en" style="display:none;">Starter<br>¥2,800/mo</h3>
         <ul>
-          <li>Shopify Clean Store Creation – Basic ¥3,500 / Standard ¥5,500 / Advanced ¥8,500</li>
-          <li>Reporting & Process Setup – ¥1,200–¥4,000</li>
-        </ul>
-        <h3>Monthly Support Plans</h3>
-        <ul>
-          <li>Starter – ¥2,800 / month</li>
-          <li>Growth – ¥5,500 / month (most popular)</li>
-          <li>Scale – ¥9,500 / month</li>
-        </ul>
-        <h3>Add‑Ons</h3>
-        <ul>
-          <li>Product upload: ¥15 / product</li>
-          <li>Extra hours: ¥60 / hour</li>
-          <li>Ad creative batch (10): ¥800</li>
+          <li data-lang="cn">客服 2小时/天</li><li data-lang="en" style="display:none;">Support up to 2h/day</li>
+          <li data-lang="cn">订单跟进</li><li data-lang="en" style="display:none;">Order follow‑ups</li>
+          <li data-lang="cn">每周报告</li><li data-lang="en" style="display:none;">Weekly report</li>
         </ul>
       </div>
-      <div data-lang="cn">
-        <h2>价格</h2>
-        <h3>一次性服务</h3>
+      <div class="pricing-card">
+        <h3 data-lang="cn">成长版<br>¥5,500/月 ⭐</h3>
+        <h3 data-lang="en" style="display:none;">Growth<br>¥5,500/mo ⭐</h3>
         <ul>
-          <li>Shopify 干净店铺搭建 — 基础 ¥3,500 / 标准 ¥5,500 / 高级 ¥8,500</li>
-          <li>数据与流程系统 — ¥1,200–¥4,000</li>
-        </ul>
-        <h3>月度服务</h3>
-        <ul>
-          <li>入门版 — ¥2,800 / 月</li>
-          <li>成长版 — ¥5,500 / 月（最受欢迎）</li>
-          <li>扩展版 — ¥9,500 / 月</li>
-        </ul>
-        <h3>附加服务</h3>
-        <ul>
-          <li>产品上架：¥15 / 个</li>
-          <li>额外工时：¥60 / 小时</li>
-          <li>广告创意包（10 条）：¥800</li>
+          <li data-lang="cn">客服 4小时/天</li><li data-lang="en" style="display:none;">Support up to 4h/day</li>
+          <li data-lang="cn">广告创意支持</li><li data-lang="en" style="display:none;">Ads & creative support</li>
+          <li data-lang="cn">产品上架</li><li data-lang="en" style="display:none;">Product uploads</li>
+          <li data-lang="cn">周报</li><li data-lang="en" style="display:none;">Weekly reports</li>
         </ul>
       </div>
-    </section>
+      <div class="pricing-card">
+        <h3 data-lang="cn">扩展版<br>¥9,500/月</h3>
+        <h3 data-lang="en" style="display:none;">Scale<br>¥9,500/mo</h3>
+        <ul>
+          <li data-lang="cn">专属助理</li><li data-lang="en" style="display:none;">Dedicated assistant</li>
+          <li data-lang="cn">全方位客服</li><li data-lang="en" style="display:none;">Full support</li>
+          <li data-lang="cn">自动化与系统</li><li data-lang="en" style="display:none;">Automation & reporting</li>
+          <li data-lang="cn">优先响应</li><li data-lang="en" style="display:none;">Priority turnaround</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <!-- About -->
-    <section id="about">
-      <div data-lang="en" style="display:none;">
-        <h2>About Us</h2>
-        <p>We are a Shopify-focused operations and support team serving Chinese sellers targeting overseas markets. Our mission is to remove operational chaos and replace it with clean systems, clear reporting, and consistent execution.</p>
-      </div>
-      <div data-lang="cn">
-        <h2>关于我们</h2>
-        <p>我们是一支专注 Shopify 的运营与支持团队，服务于面向海外市场的中国卖家。我们的使命是消除混乱的运营，用清晰的系统、明确的数据和稳定的执行力替代。</p>
-      </div>
-    </section>
+  <!-- ABOUT -->
+  <section id="about" class="section fade">
+    <h2 data-lang="cn">关于我们</h2>
+    <h2 data-lang="en" style="display:none;">About Us</h2>
+    <p data-lang="cn">我们是一支专注 Shopify 的运营与支持团队，服务面向海外市场的中国卖家。我们的使命是用清晰的系统、明确的数据和稳定的执行力替代混乱的运营。</p>
+    <p data-lang="en" style="display:none;">We are a Shopify‑focused operations and support team serving Chinese sellers targeting overseas markets. Our mission is to replace chaos with clean systems, clear reporting and consistent execution.</p>
+  </section>
 
-    <!-- Contact -->
-    <section id="contact">
-      <div data-lang="en" style="display:none;">
-        <h2>Contact Us</h2>
-        <p>Email: hello@yourdomain.com</p>
-        <p>Phone: +86‑xxx‑xxxx‑xxxx</p>
-      </div>
-      <div data-lang="cn">
-        <h2>联系我们</h2>
-        <p>邮箱：hello@yourdomain.com</p>
-        <p>电话：+86‑xxx‑xxxx‑xxxx</p>
-      </div>
-    </section>
-  </div>
+  <!-- CONTACT -->
+  <section id="contact" class="section fade">
+    <h2 data-lang="cn">联系我们</h2>
+    <h2 data-lang="en" style="display:none;">Contact Us</h2>
+    <p data-lang="cn">邮箱：hello@yourdomain.com<br>电话：+86‑xxx‑xxxx‑xxxx</p>
+    <p data-lang="en" style="display:none;">Email: hello@yourdomain.com<br>Phone: +86‑xxx‑xxxx‑xxxx</p>
+  </section>
 
-  <footer>
-    <div data-lang="en" style="display:none;">© 2025 Your Brand – Shopify operations & support for Chinese sellers going global.</div>
+  <footer class="footer">
     <div data-lang="cn">© 2025 你的品牌 – 专为中国卖家打造的 Shopify 出海运营与支持团队。</div>
+    <div data-lang="en" style="display:none;">© 2025 Your Brand – Shopify operations & support for Chinese sellers going global.</div>
   </footer>
 </body>
 </html>
